@@ -128,7 +128,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary:
       "Servidor Model Context Protocol (MCP) propio y ecosistema de herramientas de IA que expone tokens, componentes y patrones reales de ChronoSoft para generar interfaces consistentes sin improvisación.",
     stack: ["TypeScript", "Node.js", "MCP", "Next.js", "Tailwind CSS", "Agentes de IA", "n8n"],
-    liveUrl: "https://chronosoft.com.co",
+    liveUrl: "https://ui.chronosoft.com.co",
     blueprintVariant: "mcp",
     problem:
       "Al usar asistentes de programación para construir nuevas pantallas y módulos SaaS, los modelos solían inventar clases, romper la consistencia visual o desconocer los contratos internos de cada componente.",
