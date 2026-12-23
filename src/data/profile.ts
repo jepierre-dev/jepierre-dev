@@ -30,15 +30,15 @@ export const PROFILE = {
     chronosoft: "https://chronosoft.com.co",
   },
   dossierMetrics: [
-    { value: "+2 AÑOS", label: "Software en producción" },
-    { value: "2H / DÍA", label: "Ahorradas en operación (+10 personas)" },
-    { value: "+10 UIs", label: "Unificadas en sistema de diseño" },
-    { value: "100–200", label: "Pagos/día estables en Coins Pay" },
+    { value: "3 SEDES", label: "Parqueaderos activos en Chrono Parking" },
+    { value: "< 3 SEG", label: "Ingreso con placa LPR y tiquete térmico" },
+    { value: "3 CLICS", label: "Cobro y arqueo de caja en Chrono POS" },
+    { value: "MCP + IA", label: "Servidor MCP y agentes en ChronoSoft" },
   ],
   dossierCapabilities: [
     "Next.js · React · Flutter · NestJS",
     "Agentes de IA · Servidores MCP · n8n",
-    "Azure · AWS · Docker · WebSockets · IoT",
+    "Docker · AWS · WebSockets · LPR · ESC/POS",
   ],
   marqueeItems: [
     "FULL-STACK / AI DEVELOPER",

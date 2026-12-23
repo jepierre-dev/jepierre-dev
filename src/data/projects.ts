@@ -37,7 +37,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     year: "2024–2026",
     role: "Cofundador · Full-Stack & Producto",
     client: "ChronoSoft Colombia",
-    impactMetric: "< 3s por ingreso · LPR + Tiquetes",
+    impactMetric: "3 sedes activas · < 3s por ingreso",
     tagline: "De la barrera y la cámara LPR al cierre contable sin descuadres.",
     summary:
       "Plataforma SaaS integral de parqueaderos con lectura automática de placas, agente local de impresión térmica de alta velocidad, tarifas flexibles, mensualidades y analítica en tiempo real.",
@@ -68,9 +68,9 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Backend en NestJS + PostgreSQL contenedorizado en Docker con trazabilidad completa de turnos y pagos.",
     ],
     outcomes: [
-      "Registro de ingreso y tiquete impreso en menos de 3 segundos.",
-      "Arqueo de caja exacto por operario con historial 100% auditable.",
-      "Despliegue en parqueaderos reales en 2 a 5 días hábiles.",
+      "3 parqueaderos operando activamente en producción con Chrono Parking.",
+      "Registro de ingreso y tiquete térmico impreso en menos de 3 segundos.",
+      "Arqueo de caja exacto por operario con despliegue en 2 a 5 días hábiles.",
     ],
   },
   {
