@@ -1,8 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
-  <!-- JP Monogram — Swiss Neo-Brutalist Editorial (Light) -->
-  <rect x="12" y="12" width="108" height="108" fill="#0D0D0D" />
-  <rect x="6" y="6" width="108" height="108" fill="#FFFFFF" stroke="#0D0D0D" stroke-width="6" />
-  <rect x="19" y="26" width="13" height="13" fill="#0047D6" />
-  <path d="M 40 26 H 55 V 82 L 43 94 H 29 L 19 84 V 68 H 34 V 79 H 40 V 26 Z" fill="#0D0D0D" />
-  <path fill-rule="evenodd" d="M 63 26 H 90 L 101 37 V 57 L 90 68 H 78 V 94 H 63 V 26 Z M 78 39 V 55 H 86 V 39 H 78 Z" fill="#FF4D00" />
+  <!-- JP Monogram — Heavy Industrial Swiss Brutalist Stamp (Light) -->
+  <g transform="translate(9, 9)">
+    <polygon points="6,6 90,6 112,28 112,112 18,112 6,100" fill="#FF4D00" stroke="#0D0D0D" stroke-width="4.5" stroke-linejoin="miter" />
+  </g>
+  <polygon points="6,6 90,6 112,28 112,112 18,112 6,100" fill="#0D0D0D" stroke="#0D0D0D" stroke-width="5" stroke-linejoin="miter" />
+  <rect x="15" y="15" width="7" height="5" fill="#FF4D00" />
+  <rect x="25" y="15" width="12" height="5" fill="#F4F3EE" />
+  <g transform="translate(5, 5)">
+    <path d="M 39 28 H 58 V 84 L 44 98 H 27 L 15 86 V 65 H 33 V 79 H 39 V 28 Z" fill="#0047D6" />
+  </g>
+  <path d="M 39 28 H 58 V 84 L 44 98 H 27 L 15 86 V 65 H 33 V 79 H 39 V 28 Z" fill="#F4F3EE" />
+  <path fill-rule="evenodd" d="M 54 28 H 89 L 102 41 V 62 L 89 75 H 73 V 98 H 54 V 28 Z M 73 43 V 60 H 84 V 43 H 73 Z" fill="#FF4D00" stroke="#0D0D0D" stroke-width="7" stroke-linejoin="miter" paint-order="stroke fill" />
 </svg>

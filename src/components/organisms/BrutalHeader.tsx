@@ -105,7 +105,7 @@ export function BrutalHeader() {
           href="/"
           className="group inline-flex items-center gap-2.5 font-display text-base font-extrabold tracking-tight text-[var(--ink)] sm:text-lg"
         >
-          <JpBrutalLogo className="h-9 w-9 shrink-0 transition-transform duration-150 [@media(hover:hover)]:group-hover:-translate-x-0.5 [@media(hover:hover)]:group-hover:-translate-y-0.5" />
+          <JpBrutalLogo className="h-10 w-10 shrink-0 transition-transform duration-150 [@media(hover:hover)]:group-hover:-translate-x-0.5 [@media(hover:hover)]:group-hover:-translate-y-0.5" />
           <span>JEAN ORTIZ</span>
           <span className="hidden border-l-[1.5px] border-[var(--line-soft)] pl-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)] sm:inline">
             {PROFILE.roleShort}
