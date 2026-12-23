@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrutalButton } from "@/components/atoms/BrutalButton";
 import { CvDownloadMenu } from "@/components/atoms/CvDownloadMenu";
+import { JpBrutalLogo } from "@/components/atoms/JpBrutalLogo";
 import { ThemeToggle } from "@/components/atoms/ThemeToggle";
 import { PROFILE } from "@/data/profile";
 
@@ -102,11 +103,9 @@ export function BrutalHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 font-display text-base font-extrabold tracking-tight text-[var(--ink)] sm:text-lg"
+          className="group inline-flex items-center gap-2.5 font-display text-base font-extrabold tracking-tight text-[var(--ink)] sm:text-lg"
         >
-          <span className="inline-flex h-7 w-7 items-center justify-center border-[1.5px] border-[var(--line)] bg-[var(--accent)] font-mono text-xs font-extrabold text-white shadow-[2px_2px_0_var(--line)]">
-            JO
-          </span>
+          <JpBrutalLogo className="h-9 w-9 shrink-0 transition-transform duration-150 [@media(hover:hover)]:group-hover:-translate-x-0.5 [@media(hover:hover)]:group-hover:-translate-y-0.5" />
           <span>JEAN ORTIZ</span>
           <span className="hidden border-l-[1.5px] border-[var(--line-soft)] pl-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)] sm:inline">
             {PROFILE.roleShort}

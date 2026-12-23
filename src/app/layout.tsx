@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { JpBrutalLogo } from "@/components/atoms/JpBrutalLogo";
 import { BrutalHeader } from "@/components/organisms/BrutalHeader";
 import { PROFILE } from "@/data/profile";
 import "./globals.css";
@@ -84,6 +85,7 @@ export default function RootLayout({
         <footer className="border-t-[1.5px] border-[var(--line)] bg-[var(--surface)]">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-7 font-mono text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <JpBrutalLogo className="h-6 w-6 shrink-0" />
               <span className="font-bold text-[var(--ink)]">
                 © 2026 {PROFILE.name}
               </span>
