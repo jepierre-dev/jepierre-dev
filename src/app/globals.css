@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Jean Ortiz · Swiss Neo-Brutalist Editorial Design System
+   Default: Warm Editorial Paper (#F4F3EE) + Pure Ink (#0D0D0D) + Int. Orange (#FF4D00)
+   Toggleable: Brutalist Dark (#0A0A0A)
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --paper: #f4f3ee;
+  --surface: #ffffff;
+  --surface-alt: #eae8e0;
+  --ink: #0d0d0d;
+  --ink-muted: #45454a;
+  --line: #0d0d0d;
+  --line-soft: rgba(13, 13, 13, 0.16);
+
+  /* International Orange (WCAG AA on dark/white tuned) + Cobalt Blueprint */
+  --accent: #d93f00;
+  --accent-bright: #ff4d00;
+  --accent-soft: rgba(255, 77, 0, 0.12);
+  --blueprint: #0047d6;
+  --blueprint-soft: rgba(0, 71, 214, 0.10);
+
+  --brutal-shadow: 4px 4px 0 #0d0d0d;
+  --brutal-shadow-sm: 2px 2px 0 #0d0d0d;
+  --brutal-shadow-lg: 6px 6px 0 #0d0d0d;
+}
+
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+
+  --paper: #0b0b0c;
+  --surface: #141416;
+  --surface-alt: #1c1c20;
+  --ink: #f4f3ee;
+  --ink-muted: #a1a1aa;
+  --line: #f4f3ee;
+  --line-soft: rgba(244, 243, 238, 0.18);
+
+  --accent: #ff6224;
+  --accent-bright: #ff6224;
+  --accent-soft: rgba(255, 98, 36, 0.16);
+  --blueprint: #60a5fa;
+  --blueprint-soft: rgba(96, 165, 250, 0.14);
+
+  --brutal-shadow: 4px 4px 0 #f4f3ee;
+  --brutal-shadow-sm: 2px 2px 0 #f4f3ee;
+  --brutal-shadow-lg: 6px 6px 0 #f4f3ee;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-blueprint: var(--blueprint);
+  --font-display: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--accent-bright);
+  color: #ffffff;
+}
+
+:where(a, button, summary, input, textarea):focus-visible {
+  outline: 2.5px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* Swiss Neo-Brutalist tactile elevation utilities */
+.brutal-box {
+  border: 1.5px solid var(--line);
+  background-color: var(--surface);
+  box-shadow: var(--brutal-shadow);
+}
+
+.brutal-interactive {
+  border: 1.5px solid var(--line);
+  box-shadow: var(--brutal-shadow);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.brutal-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--brutal-shadow-lg);
+}
+
+.brutal-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--brutal-shadow-sm);
+}
+
+/* Exposed Swiss dot-grid canvas */
+.bg-swiss-dots {
+  background-image: radial-gradient(var(--line-soft) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Smooth page enter & panel transitions */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Marquee strip */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-marquee {
+    animation: none;
+  }
+  .brutal-interactive:hover,
+  .brutal-interactive:active {
+    transform: none;
+  }
+}
+
+/* Native <dialog> lightbox */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(70rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--brutal-shadow-lg);
+  padding: 0;
+}
+
+dialog::backdrop {
+  background: rgba(13, 13, 13, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }

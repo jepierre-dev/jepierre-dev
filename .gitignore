@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# lockfile (local npm 12 differs from CI/Railpack Node 22)
+package-lock.json
