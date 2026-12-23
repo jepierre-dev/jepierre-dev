@@ -1,0 +1,32 @@
+# Jean Ortiz (jepierre-dev) — Full-Stack / AI Developer
+
+> Full-Stack / AI Developer based in Sabaneta, Antioquia, Colombia and Co-founder of ChronoSoft Colombia (https://chronosoft.com.co). Designs, builds, and operates end-to-end web and mobile products, AI agents, Model Context Protocol (MCP) servers, n8n workflows, and hardware-connected systems (LPR cameras, ESC/POS thermal printing).
+
+## Identity & Contact
+- Name: Jean Pierre Ortiz (Jean Ortiz)
+- Handle: jepierre-dev
+- Role: Full-Stack / AI Developer & Co-founder at ChronoSoft Colombia
+- Location: Sabaneta, Antioquia, Colombia (UTC-5)
+- Portfolio: https://jepierre-dev.vercel.app
+- Company: https://chronosoft.com.co
+- Email: jeanpi.22241@gmail.com
+- GitHub: https://github.com/jepierre-dev
+- LinkedIn: https://linkedin.com/in/jepierre89
+- Resume (Spanish PDF): https://jepierre-dev.vercel.app/Jean_Ortiz_CV.pdf
+- Resume (English PDF): https://jepierre-dev.vercel.app/Jean_Ortiz_CV_EN.pdf
+
+## Featured Case Studies
+- [Chrono Parking](https://jepierre-dev.vercel.app/work/chrono-parking): SaaS parking platform operating in 3 active parking facilities with LPR license plate recognition, local ESC/POS thermal printing (< 3s entry), and auditable shift reconciliation. Live: https://chronosoft.com.co/chrono-park
+- [Chrono POS](https://jepierre-dev.vercel.app/work/chrono-pos): Retail point-of-sale system designed for 3-click checkout, real-time inventory management, and multi-payment shift closing. Live: https://chronosoft.com.co/chrono-pos
+- [Chrono UI & MCP Server](https://jepierre-dev.vercel.app/work/chrono-mcp): Custom Model Context Protocol (MCP) server exposing ChronoSoft's design tokens, components, and UI patterns directly to AI coding agents. Live: https://ui.chronosoft.com.co
+- [Coins Pay & Design System](https://jepierre-dev.vercel.app/work/coins-pay): Mobile-first web parking payment experience with Wompi on AWS handling 100–200 daily transactions, plus a unified Design System across 10+ interfaces. Live: https://pay.coins-colombia.com
+
+## Core Technical Stack
+- AI & Automation: AI Agents, Model Context Protocol (MCP) Servers, LLM Integration & Tool Calling, Prompt Engineering, n8n Workflow Automation, AI SDKs & APIs.
+- Frontend & Mobile: Next.js, React, TypeScript, Flutter, Dart, Angular, Tailwind CSS, Design Systems.
+- Backend & Data: NestJS, Node.js, PostgreSQL, Java, Spring Boot, Quarkus, MySQL, Hexagonal Architecture.
+- Cloud & Hardware: Docker, AWS, Microsoft Azure (AZ-900 Certified), CI/CD, WebSockets, ESC/POS Thermal Printing, LPR Cameras.
+
+## Extended Context
+- [Full Dossier & Case Studies](https://jepierre-dev.vercel.app/llms-full.txt): Complete structured biography, technical architecture notes, outcomes, experience, and credentials for AI retrieval.
+- [XML Sitemap](https://jepierre-dev.vercel.app/sitemap.xml)

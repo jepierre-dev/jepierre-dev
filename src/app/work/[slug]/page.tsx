@@ -20,10 +20,39 @@ export async function generateMetadata({
   const cs = getCaseStudyBySlug(slug);
   if (!cs) return {};
 
+  const canonicalPath = `/work/${cs.slug}`;
+  const coverSrc = cs.screenshots?.[0]?.src;
+
   return {
     title: `${cs.title} · Caso de estudio`,
     description: cs.summary,
-    alternates: { canonical: `/work/${cs.slug}` },
+    keywords: [cs.title, cs.category, cs.client, ...cs.stack, PROFILE.name],
+    alternates: { canonical: canonicalPath },
+    openGraph: {
+      type: "article",
+      locale: "es_CO",
+      url: `${PROFILE.domain}${canonicalPath}`,
+      title: `${cs.title} · Caso de estudio · ${PROFILE.name}`,
+      description: cs.summary,
+      ...(coverSrc
+        ? {
+            images: [
+              {
+                url: coverSrc,
+                width: 1440,
+                height: 900,
+                alt: cs.screenshots?.[0]?.alt ?? cs.title,
+              },
+            ],
+          }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${cs.title} · ${PROFILE.name}`,
+      description: cs.summary,
+      ...(coverSrc ? { images: [coverSrc] } : {}),
+    },
   };
 }
 
@@ -38,9 +67,75 @@ export default async function CaseStudyPage({
 
   const currentIdx = CASE_STUDIES.findIndex((c) => c.slug === cs.slug);
   const nextCase = CASE_STUDIES[(currentIdx + 1) % CASE_STUDIES.length];
+  const caseUrl = `${PROFILE.domain}/work/${cs.slug}`;
+  const coverImage = cs.screenshots?.[0]?.src
+    ? `${PROFILE.domain}${cs.screenshots[0].src}`
+    : `${PROFILE.domain}/opengraph-image`;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${caseUrl}#case-study`,
+        name: cs.title,
+        headline: cs.tagline,
+        description: cs.summary,
+        url: caseUrl,
+        image: coverImage,
+        inLanguage: "es-CO",
+        keywords: cs.stack.join(", "),
+        genre: cs.category,
+        author: {
+          "@type": "Person",
+          "@id": `${PROFILE.domain}/#person`,
+          name: PROFILE.name,
+          url: PROFILE.domain,
+        },
+        creator: {
+          "@type": "Person",
+          "@id": `${PROFILE.domain}/#person`,
+          name: PROFILE.name,
+        },
+        about: {
+          "@type": "Thing",
+          name: cs.category,
+        },
+        ...(cs.liveUrl ? { sameAs: cs.liveUrl } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${caseUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Inicio",
+            item: PROFILE.domain,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Proyectos",
+            item: `${PROFILE.domain}/#work`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: cs.title,
+            item: caseUrl,
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <main id="main-content" className="pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Case Study Editorial Header */}
       <section className="border-b-[1.5px] border-[var(--line)] bg-swiss-dots py-12 sm:py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

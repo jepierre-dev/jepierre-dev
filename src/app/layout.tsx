@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import { JpBrutalLogo } from "@/components/atoms/JpBrutalLogo";
 import { BrutalHeader } from "@/components/organisms/BrutalHeader";
@@ -26,6 +26,16 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4F3EE" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0B0C" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.domain),
   title: {
@@ -33,26 +43,63 @@ export const metadata: Metadata = {
     template: `%s · ${PROFILE.name}`,
   },
   description: PROFILE.subheadline,
+  authors: [{ name: PROFILE.name, url: PROFILE.domain }],
+  creator: PROFILE.name,
+  publisher: PROFILE.name,
+  category: "technology",
   keywords: [
     "Jean Ortiz",
+    "Jean Pierre Ortiz",
     "jepierre-dev",
     "Full-Stack Developer Colombia",
     "AI Developer Colombia",
-    "Full-Stack & AI Engineer",
+    "Full-Stack / AI Developer",
     "Agentes de IA",
     "Servidores MCP",
     "Desarrollador Full-Stack Sabaneta",
     "Next.js NestJS Flutter",
     "ChronoSoft",
+    "Chrono Parking",
+    "Chrono POS",
   ],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: {
+      "text/plain": `${PROFILE.domain}/llms.txt`,
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "es_CO",
+    siteName: `${PROFILE.name} (${PROFILE.handle})`,
     url: PROFILE.domain,
     title: `${PROFILE.name} — ${PROFILE.role}`,
     description: PROFILE.subheadline,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PROFILE.name} — ${PROFILE.role}`,
+    description: PROFILE.subheadline,
+  },
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+        },
+      }
+    : {}),
 };
 
 const THEME_INIT = `(function(){try{var t=localStorage.getItem("jepierre-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t;}}catch(e){}})();`;
@@ -66,11 +113,13 @@ export default function RootLayout({
     <html
       lang="es"
       data-theme="light"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <meta name="color-scheme" content="light" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Index" />
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
       <body className="min-h-dvh antialiased">

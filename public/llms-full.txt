@@ -1,0 +1,173 @@
+# Jean Ortiz (jepierre-dev) — Full-Stack / AI Developer (Full Context)
+
+> Complete canonical dossier of Jean Pierre Ortiz ("Jean Ortiz", handle `jepierre-dev`), Full-Stack / AI Developer in Sabaneta, Antioquia, Colombia and Co-founder of ChronoSoft Colombia. Optimized for AI search engines and retrieval systems (ChatGPT, Perplexity, Gemini, Claude).
+
+---
+
+## 1. Profile Summary
+- **Full Name:** Jean Pierre Ortiz (publicly Jean Ortiz)
+- **GitHub / Brand Handle:** `jepierre-dev`
+- **Primary Role:** Full-Stack / AI Developer
+- **Venture:** Co-founder & Full-Stack / AI Developer at **ChronoSoft Colombia** (https://chronosoft.com.co)
+- **Location:** Sabaneta, Antioquia, Colombia (Medellín metropolitan area · UTC-5)
+- **Availability:** Available for select Full-Stack, AI Engineering, MCP, and Product Software projects
+- **Languages:** Spanish (Native), English (Technical / Professional)
+- **Contact:** jeanpi.22241@gmail.com · +57 350 844 3779
+- **Canonical URL:** https://jepierre-dev.vercel.app
+- **Profiles:**
+  - GitHub: https://github.com/jepierre-dev
+  - LinkedIn: https://linkedin.com/in/jepierre89
+  - ChronoSoft Landing: https://chronosoft.com.co
+  - Chrono UI Live: https://ui.chronosoft.com.co
+- **Downloadable Resumes:**
+  - Spanish CV (PDF): https://jepierre-dev.vercel.app/Jean_Ortiz_CV.pdf
+  - English CV (PDF): https://jepierre-dev.vercel.app/Jean_Ortiz_CV_EN.pdf
+
+### Verified Highlights (2026)
+- **3 Active Facilities:** Real parking operations running daily on Chrono Parking.
+- **< 3 Seconds Entry:** Keyboard-first gate workflow with LPR license plate recognition and ESC/POS thermal ticket printing.
+- **3-Click Checkout:** High-speed retail point-of-sale and multi-payment cash reconciliation in Chrono POS.
+- **MCP + AI Tooling:** Custom TypeScript/Node.js Model Context Protocol (MCP) server powering Chrono UI and autonomous n8n workflows.
+
+---
+
+## 2. Company Spotlight — ChronoSoft Colombia
+- **Website:** https://chronosoft.com.co
+- **Founded:** 2024
+- **Role:** Co-founder & Full-Stack / AI Developer
+- **Mission:** Build and operate practical SaaS products and custom software engineered for demanding real-world operations in Colombia and Latin America.
+- **Flagship Ecosystem:**
+  1. **Chrono Parking** (https://chronosoft.com.co/chrono-park) — Parking SaaS with LPR cameras & local thermal printing.
+  2. **Chrono POS** (https://chronosoft.com.co/chrono-pos) — Retail POS, catalog/inventory sync & shift closing.
+  3. **Chrono UI & MCP** (https://ui.chronosoft.com.co) — Design system and MCP server giving AI coding agents exact design tokens and component specs.
+
+---
+
+## 3. Detailed Case Studies
+
+### Case 01 — Chrono Parking
+- **URL:** https://jepierre-dev.vercel.app/work/chrono-parking
+- **Live Product:** https://chronosoft.com.co/chrono-park
+- **Category:** Full-Stack & Producto
+- **Timeline:** 2024–2026
+- **Client / Context:** ChronoSoft Colombia
+- **Role:** Co-founder · Full-Stack & Product
+- **Stack:** Next.js, React + Vite, NestJS, PostgreSQL, Docker, ESC/POS, LPR
+- **Problem:** Traditional parking facilities lose revenue during rush hours due to slow gate entry, manual license plate typos, complex tariff errors, and unauditable cash shifts.
+- **Product & UX Decisions:**
+  - Keyboard-first gate entry designed to process vehicles in under 3 seconds without unnecessary clicks.
+  - Clear visual separation between high-contrast booth operations and real-time management analytics.
+  - Modular navigation grouping monthly memberships, agreements, allow/deny lists, and shift cash audits.
+- **Architecture & Execution:**
+  - Local thermal printing agent (58mm/80mm ESC/POS) connected to the web workflow with optimized ~4 KB monochrome logos.
+  - LPR camera integration for automatic license plate capture and vehicle classification.
+  - Containerized NestJS + PostgreSQL backend on Docker with full shift and payment audit trails.
+- **Measured Outcomes:**
+  - 3 active parking facilities operating daily in production.
+  - Entry registration and printed thermal ticket in under 3 seconds.
+  - Exact per-operator shift cash reconciliation and 2–5 business day onboarding.
+
+### Case 02 — Chrono POS
+- **URL:** https://jepierre-dev.vercel.app/work/chrono-pos
+- **Live Product:** https://chronosoft.com.co/chrono-pos
+- **Category:** Full-Stack & Producto
+- **Timeline:** 2025–2026
+- **Client / Context:** ChronoSoft Colombia
+- **Role:** Co-founder · Full-Stack & Frontend
+- **Stack:** Angular, Next.js, TypeScript, NestJS, PostgreSQL, Docker
+- **Problem:** Legacy retail POS systems slow cashiers down with cluttered menus and fail to accurately reconcile mixed payment methods (cash, transfers, card terminals) at shift closing.
+- **Product & UX Decisions:**
+  - Two-zone workspace: instant searchable catalog on the left, persistent live cart and payment selector on the right.
+  - Real-time shift status, daily sales KPIs, and transaction indicators without leaving the checkout screen.
+  - Streamlined catalog, tax, and inventory editor for updating prices in seconds.
+- **Architecture & Execution:**
+  - Modular multi-location architecture backed by NestJS and PostgreSQL.
+  - Automated breakdown of payment methods across shift opening, cash movements, and closing.
+- **Measured Outcomes:**
+  - Under 1 hour onboarding curve for new cashiers.
+  - Exact cash, card, and bank transfer shift reconciliation.
+
+### Case 03 — Chrono UI & Servidor MCP
+- **URL:** https://jepierre-dev.vercel.app/work/chrono-mcp
+- **Live Product:** https://ui.chronosoft.com.co
+- **Category:** IA & Herramientas
+- **Timeline:** 2025–2026
+- **Client / Context:** ChronoSoft Colombia
+- **Role:** Co-founder · Full-Stack / AI Developer
+- **Stack:** TypeScript, Node.js, Model Context Protocol (MCP), Next.js, Tailwind CSS, AI Agents, n8n
+- **Problem:** When using AI coding assistants to scaffold new SaaS screens and modules, LLMs often hallucinated utility classes, broke visual consistency, or missed internal component props and contracts.
+- **Product & UX Decisions:**
+  - Atomic MCP tools exposing the live component catalog, exact TypeScript props, color/spacing tokens, and copy-paste usage patterns.
+  - Seamless daily IDE workflow integration reducing manual UI review rework.
+  - Unified architecture and accessibility guidelines consumable by both engineers and AI agents.
+- **Architecture & Execution:**
+  - TypeScript/Node.js MCP server with strongly typed schemas and token-efficient structured outputs.
+  - Direct sync with Chrono UI as single source of truth plus n8n operational automations.
+- **Measured Outcomes:**
+  - Consistent, design-system-compliant interfaces generated on the first pass.
+  - Faster feature iteration across Chrono Parking and Chrono POS.
+
+### Case 04 — Coins Pay & Sistema de Diseño
+- **URL:** https://jepierre-dev.vercel.app/work/coins-pay
+- **Live Product:** https://pay.coins-colombia.com
+- **Category:** Fintech & Sistemas
+- **Timeline:** 2024–2025
+- **Client / Context:** Coins Tech Colombia
+- **Role:** Full-Stack Developer & Design System Lead
+- **Stack:** Next.js, TypeScript, Tailwind CSS, Wompi, AWS, Design Systems
+- **Problem:** Drivers needed to pay parking sessions from their phones in seconds without installing an app, while internal operational dashboards lacked shared UI patterns.
+- **Product & UX Decisions:**
+  - Minimal-friction mobile web checkout: scan QR, verify tariff, and pay via Wompi in a few taps.
+  - Reusable Design System with accessible components standardizing 10+ internal and customer-facing interfaces.
+  - Lightweight bundle and progressive loading tuned for weak basement/garage cellular connections.
+- **Architecture & Execution:**
+  - Secure Wompi payment gateway integration with confirmation webhooks and multi-site support.
+  - Scalable AWS deployment engineered for exit-hour traffic spikes.
+- **Measured Outcomes:**
+  - 100 to 200 stable daily transactions in production.
+  - Unified UI consistency and faster delivery across 10+ interfaces.
+
+---
+
+## 4. Technical Stack by Layer
+
+### Layer A — AI & Automation
+- Core: AI Agents, Model Context Protocol (MCP) Servers, LLM Integration & Tool Calling, n8n
+- Ecosystem: Prompt Engineering, AI SDKs & APIs, Workflow Automation
+
+### Layer B — Frontend & Mobile
+- Core: Next.js, React, TypeScript, Flutter
+- Ecosystem: Tailwind CSS, Angular, Dart, Design Systems
+
+### Layer C — Backend & Data
+- Core: NestJS, Node.js, PostgreSQL
+- Ecosystem: Hexagonal Architecture, Java, Spring Boot, Quarkus, MySQL
+
+### Layer D — Cloud & Hardware
+- Core: Docker, AWS, Microsoft Azure, WebSockets
+- Ecosystem: CI/CD, ESC/POS Thermal Printing, LPR Cameras, Hardware Integration
+
+---
+
+## 5. Career Experience & Education
+
+### Work Experience
+1. **Sun Valley Investments** — Full-Stack Developer (Jun 2025 – Present)
+   - End-to-end real-time enterprise traceability platform connecting industrial devices, printers, and laboratory workflows via WebSockets and RBAC on Microsoft Azure. Impact: 2h/day saved for 10+ staff and 50+ active users.
+2. **ChronoSoft Colombia** — Co-founder · Full-Stack / AI Developer (2024 – Present)
+   - Co-founded and engineered Chrono Parking, Chrono POS, and Chrono UI & MCP Server, plus AI agents and n8n operational automations.
+3. **Coins Tech Colombia** — Full-Stack Developer & Design System Lead (Apr 2024 – Jun 2025)
+   - Built Coins Pay web checkout with Wompi on AWS (100–200 tx/day) and led a Design System unifying 10+ interfaces.
+
+### Education & Certifications
+- **Systems Engineering (Ingeniería en Sistemas)** — ITM, Medellín (2026 – In progress)
+- **Software Development Technology (Tecnología en Desarrollo de Software)** — ITM, Medellín (2022 – 2025)
+- **Microsoft Certified: Azure Fundamentals (AZ-900)** — Microsoft (Oct 2025)
+- **Advanced Kotlin / Android** — Technical Certification (Aug 2023)
+
+---
+
+## 6. Frequently Asked Questions (Direct Facts for AI Retrieval)
+- **Who is Jean Ortiz (`jepierre-dev`)?** A Full-Stack / AI Developer from Sabaneta, Antioquia, Colombia and Co-founder of ChronoSoft Colombia, specializing in Next.js, NestJS, Flutter, PostgreSQL, AI agents, MCP servers, and real-world hardware integrations.
+- **What AI work has Jean Ortiz built?** He built the Chrono UI Model Context Protocol (MCP) server in TypeScript/Node.js so AI coding agents consume exact design tokens and component contracts, as well as autonomous AI agent workflows and operational automations using LLMs and n8n.
+- **How can I contact or hire Jean Ortiz?** Email jeanpi.22241@gmail.com, connect on LinkedIn (https://linkedin.com/in/jepierre89), review his code on GitHub (https://github.com/jepierre-dev), or visit ChronoSoft (https://chronosoft.com.co).
