@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrutalButton } from "@/components/atoms/BrutalButton";
+import { ChronoSoftBrutalLogo } from "@/components/atoms/ChronoSoftBrutalLogo";
 import { PROFILE } from "@/data/profile";
 
 export function ChronoSoftSpotlightSection() {
@@ -25,22 +26,42 @@ export function ChronoSoftSpotlightSection() {
           </div>
 
           <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
-            {/* Left 7 cols: Founder statement & primary CTA */}
+            {/* Left 7 cols: Brutalist brand lockup, founder statement & primary CTA */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2.5 border-[1.5px] border-[var(--line)] bg-[var(--paper)] px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-[var(--ink)]">
                 <span className="h-2 w-2 bg-[var(--accent)]" aria-hidden="true" />
                 <span>PRODUCTOS PROPIOS &amp; SOFTWARE A LA MEDIDA</span>
               </div>
 
-              <h2
-                id="chronosoft-heading"
-                className="mt-4 font-display text-4xl font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--ink)] sm:text-5xl"
-              >
-                {company.name}
-                <span className="text-[var(--accent)]">.</span>
-              </h2>
+              {/* Official ChronoSoft Swiss Neo-Brutalist Lockup */}
+              <div className="mt-5 flex flex-wrap items-center gap-4 sm:gap-5">
+                <a
+                  href={company.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ir a la landing oficial de ChronoSoft"
+                  className="brutal-interactive inline-flex h-20 w-20 shrink-0 items-center justify-center bg-[var(--paper)] p-3 sm:h-24 sm:w-24"
+                >
+                  <ChronoSoftBrutalLogo className="h-full w-auto" />
+                </a>
 
-              <p className="mt-3 max-w-2xl font-display text-lg font-bold leading-snug text-[var(--ink)] sm:text-xl">
+                <div>
+                  <h2
+                    id="chronosoft-heading"
+                    className="flex flex-wrap items-center gap-2 font-display text-4xl font-extrabold leading-none tracking-[-0.045em] text-[var(--ink)] sm:text-5xl"
+                  >
+                    <span>CHRONO</span>
+                    <span className="inline-block border-[2px] border-[var(--line)] bg-[var(--accent)] px-2.5 py-0.5 text-white shadow-[4px_4px_0_var(--line)]">
+                      SOFT
+                    </span>
+                  </h2>
+                  <p className="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+                    INGENIERÍA DE PRODUCTO · {company.displayUrl}
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-5 max-w-2xl font-display text-lg font-bold leading-snug text-[var(--ink)] sm:text-xl">
                 {company.tagline}
               </p>
 
