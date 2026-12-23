@@ -67,6 +67,36 @@ export const PROFILE = {
       stack: ["MCP", "TypeScript", "Node.js", "Tokens de Diseño"],
     },
   ],
+  companySpotlight: {
+    eyebrow: "MENCIÓN HONORÍFICA · EMPRESA PROPIA",
+    badge: "COFUNDADOR · DESDE 2024",
+    name: "ChronoSoft",
+    tagline: "Donde convertimos fricciones operativas reales en productos SaaS que trabajan todos los días.",
+    description:
+      "Cofundé ChronoSoft en Colombia para diseñar, construir y operar software propio —desde parqueaderos con cámaras LPR e impresión térmica hasta puntos de venta y herramientas con IA— además de desarrollos a la medida hechos para durar en producción.",
+    url: "https://chronosoft.com.co",
+    displayUrl: "chronosoft.com.co",
+    pillars: [
+      {
+        code: "01",
+        name: "Chrono Parking",
+        detail: "3 parqueaderos activos · LPR + tiquetes en < 3s",
+        href: "/work/chrono-parking",
+      },
+      {
+        code: "02",
+        name: "Chrono POS",
+        detail: "Cobro en 3 clics, inventario y cierres de caja exactos",
+        href: "/work/chrono-pos",
+      },
+      {
+        code: "03",
+        name: "Chrono UI & MCP",
+        detail: "Sistema de diseño conectado a agentes IA vía MCP",
+        href: "/work/chrono-mcp",
+      },
+    ],
+  },
   processSteps: [
     {
       index: "01",

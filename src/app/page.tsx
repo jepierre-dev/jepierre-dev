@@ -1,3 +1,4 @@
+import { ChronoSoftSpotlightSection } from "@/components/organisms/ChronoSoftSpotlightSection";
 import { ContactBandSection } from "@/components/organisms/ContactBandSection";
 import { ExperienceSection } from "@/components/organisms/ExperienceSection";
 import { HeroDossier } from "@/components/organisms/HeroDossier";
@@ -52,6 +53,7 @@ export default function HomePage() {
       />
       <HeroDossier />
       <WorkGridSection />
+      <ChronoSoftSpotlightSection />
       <ProcessAssemblySection />
       <ExperienceSection />
       <ToolsMatrixSection />
