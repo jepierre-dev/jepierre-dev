@@ -18,7 +18,7 @@ const SIZES: Record<Size, string> = {
 };
 
 const BASE =
-  "brutal-interactive inline-flex items-center justify-center gap-2 font-mono font-bold uppercase tracking-wider cursor-pointer";
+  "brutal-interactive inline-flex items-center justify-center gap-2 font-mono font-bold uppercase tracking-wider cursor-pointer select-none";
 
 type ButtonAsButton = ButtonHTMLAttributes<HTMLButtonElement> & {
   href?: undefined;

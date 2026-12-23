@@ -3,13 +3,15 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ProjectBlueprintCover } from "@/components/atoms/ProjectBlueprintCover";
+import { PROFILE } from "@/data/profile";
 import { CASE_STUDIES, type ProjectCategory } from "@/data/projects";
 
 const FILTERS: ("Todos" | ProjectCategory)[] = [
   "Todos",
-  "Product & UX",
-  "Full-Stack",
-  "Industrial & Hardware",
+  "Full-Stack & Producto",
+  "IA & Herramientas",
+  "Fintech & Sistemas",
 ];
 
 export function WorkGridSection() {
@@ -19,6 +21,11 @@ export function WorkGridSection() {
     filter === "Todos"
       ? CASE_STUDIES
       : CASE_STUDIES.filter((c) => c.category === filter);
+
+  const countFor = (cat: "Todos" | ProjectCategory) =>
+    cat === "Todos"
+      ? CASE_STUDIES.length
+      : CASE_STUDIES.filter((c) => c.category === cat).length;
 
   return (
     <section
@@ -30,13 +37,13 @@ export function WorkGridSection() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-              01 / Selected Work · UX & Product Case Studies
+              01 / Proyectos Destacados · Producción &amp; Arquitectura
             </p>
             <h2
               id="work-heading"
               className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-[var(--ink)] sm:text-5xl"
             >
-              Ideas llevadas a producción.
+              Software llevado a producción.
             </h2>
           </div>
 
@@ -53,13 +60,20 @@ export function WorkGridSection() {
                   type="button"
                   onClick={() => setFilter(cat)}
                   aria-pressed={active}
-                  className={`border-[1.5px] border-[var(--line)] px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-2 border-[1.5px] border-[var(--line)] px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-[background-color,color,box-shadow,transform] duration-150 cursor-pointer select-none active:translate-x-[1px] active:translate-y-[1px] ${
                     active
                       ? "bg-[var(--ink)] text-[var(--paper)] shadow-[var(--brutal-shadow-sm)]"
                       : "bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-alt)]"
                   }`}
                 >
-                  {cat}
+                  <span>{cat}</span>
+                  <span
+                    className={`tabular-nums text-[10px] ${
+                      active ? "text-[var(--accent-bright)]" : "text-[var(--ink-muted)]"
+                    }`}
+                  >
+                    {countFor(cat)}
+                  </span>
                 </button>
               );
             })}
@@ -75,8 +89,8 @@ export function WorkGridSection() {
                 className="brutal-interactive group flex flex-col overflow-hidden bg-[var(--surface)]"
               >
                 {/* Brutalist top metadata bar */}
-                <div className="flex items-center justify-between border-b-[1.5px] border-[var(--line)] bg-[var(--surface-alt)] px-4 py-2.5 font-mono text-xs font-bold uppercase">
-                  <span className="text-[var(--ink)]">
+                <div className="flex items-center justify-between gap-2 border-b-[1.5px] border-[var(--line)] bg-[var(--surface-alt)] px-4 py-2.5 font-mono text-xs font-bold uppercase">
+                  <span className="tabular-nums text-[var(--ink)]">
                     {project.code} · {project.year}
                   </span>
                   <span className="bg-[var(--accent)] px-2 py-0.5 text-[10px] text-white">
@@ -84,7 +98,7 @@ export function WorkGridSection() {
                   </span>
                 </div>
 
-                {/* Visual Cover: Real Screenshot OR Blueprint Architectural Graphic */}
+                {/* Visual Cover: Real Screenshot OR Custom Technical Blueprint */}
                 <Link
                   href={`/work/${project.slug}`}
                   className="relative block aspect-[16/10] w-full overflow-hidden border-b-[1.5px] border-[var(--line)] bg-[#0D0D0D]"
@@ -96,29 +110,12 @@ export function WorkGridSection() {
                       width={1440}
                       height={900}
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 ease-out [@media(hover:hover)]:group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col justify-between bg-[#0F172A] p-6 text-white bg-swiss-dots">
-                      <div className="flex items-center justify-between font-mono text-xs">
-                        <span className="border border-white/25 px-2.5 py-1 text-[#FF6224]">
-                          {project.category.toUpperCase()}
-                        </span>
-                        <span className="text-slate-300">{project.client}</span>
-                      </div>
-                      <div>
-                        <p className="font-display text-3xl font-extrabold tracking-tight text-white">
-                          {project.title}
-                        </p>
-                        <p className="mt-2 max-w-md font-mono text-xs leading-relaxed text-slate-300">
-                          {project.tagline}
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-between border-t border-white/15 pt-3 font-mono text-[11px] text-slate-300">
-                        <span>{project.role}</span>
-                        <span className="font-bold text-[#60A5FA]">VER CASE STUDY →</span>
-                      </div>
-                    </div>
+                    <ProjectBlueprintCover
+                      variant={project.blueprintVariant ?? "mcp"}
+                    />
                   )}
                 </Link>
 
@@ -132,7 +129,7 @@ export function WorkGridSection() {
                     <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[var(--ink)]">
                       <Link
                         href={`/work/${project.slug}`}
-                        className="hover:text-[var(--accent)] transition-colors"
+                        className="transition-colors hover:text-[var(--accent)]"
                       >
                         {project.title}
                       </Link>
@@ -154,12 +151,12 @@ export function WorkGridSection() {
                       ))}
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between">
+                    <div className="mt-4 flex items-center justify-between gap-3">
                       <Link
                         href={`/work/${project.slug}`}
                         className="font-mono text-xs font-extrabold uppercase tracking-wider text-[var(--accent)] hover:underline"
                       >
-                        Leer Case Study completo →
+                        Ver caso de estudio →
                       </Link>
                       {project.liveUrl && (
                         <a
@@ -177,6 +174,56 @@ export function WorkGridSection() {
               </article>
             );
           })}
+        </div>
+
+        {/* AI & MCP Engineering Lab Strip */}
+        <div className="mt-14 border-[1.5px] border-[var(--line)] bg-[var(--surface)] shadow-[var(--brutal-shadow)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-[var(--line)] bg-[var(--ink)] px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-[var(--paper)]">
+            <span className="inline-flex items-center gap-2">
+              <span className="h-2 w-2 bg-[var(--accent-bright)]" aria-hidden="true" />
+              01.B / LABORATORIO DE IA &amp; MCP
+            </span>
+            <a
+              href={PROFILE.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--accent-bright)] hover:underline"
+            >
+              github.com/{PROFILE.handle} ↗
+            </a>
+          </div>
+
+          <div className="grid divide-y-[1.5px] divide-[var(--line)] md:grid-cols-2 md:divide-x-[1.5px] md:divide-y-0">
+            {PROFILE.aiHighlights.map((lab) => (
+              <article key={lab.code} className="flex flex-col justify-between p-6">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-bold uppercase">
+                    <span className="text-[var(--accent)]">{lab.code}</span>
+                    <span className="border border-[var(--line)] bg-[var(--paper)] px-2 py-0.5 text-[10px] text-[var(--ink)]">
+                      {lab.tag}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-display text-xl font-extrabold tracking-tight text-[var(--ink)]">
+                    {lab.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+                    {lab.description}
+                  </p>
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {lab.stack.map((item) => (
+                    <span
+                      key={item}
+                      className="border border-[var(--line-soft)] bg-[var(--paper)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--ink)]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

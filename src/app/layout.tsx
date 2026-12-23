@@ -35,18 +35,21 @@ export const metadata: Metadata = {
   keywords: [
     "Jean Ortiz",
     "jepierre-dev",
-    "UX Engineer Colombia",
-    "Product Engineer",
+    "Full-Stack Developer Colombia",
+    "AI Developer Colombia",
+    "Full-Stack & AI Engineer",
+    "Agentes de IA",
+    "Servidores MCP",
     "Desarrollador Full-Stack Sabaneta",
+    "Next.js NestJS Flutter",
     "ChronoSoft",
-    "Design Systems",
   ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "es_CO",
     url: PROFILE.domain,
-    title: `${PROFILE.name} — ${PROFILE.headline}`,
+    title: `${PROFILE.name} — ${PROFILE.role}`,
     description: PROFILE.subheadline,
   },
 };
@@ -79,9 +82,31 @@ export default function RootLayout({
         <BrutalHeader />
         {children}
         <footer className="border-t-[1.5px] border-[var(--line)] bg-[var(--surface)]">
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 font-mono text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <p>© 2026 {PROFILE.name} · Sabaneta, Antioquia · Colombia</p>
-            <div className="flex items-center gap-4 font-bold">
+          <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-7 font-mono text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="font-bold text-[var(--ink)]">
+                © 2026 {PROFILE.name}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{PROFILE.role}</span>
+              <span aria-hidden="true">·</span>
+              <span>Sabaneta, Antioquia, CO</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 font-bold">
+              <a
+                href={PROFILE.cvUrls.es}
+                download
+                className="text-[var(--ink)] hover:text-[var(--accent)]"
+              >
+                CV ES ↓
+              </a>
+              <a
+                href={PROFILE.cvUrls.en}
+                download
+                className="text-[var(--ink)] hover:text-[var(--accent)]"
+              >
+                CV EN ↓
+              </a>
               <a
                 href={PROFILE.socials.linkedin}
                 target="_blank"

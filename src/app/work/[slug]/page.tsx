@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrutalButton } from "@/components/atoms/BrutalButton";
+import { ProjectBlueprintCover } from "@/components/atoms/ProjectBlueprintCover";
 import { CaseStudyGallery } from "@/components/organisms/CaseStudyGallery";
-import { CASE_STUDIES, getCaseStudyBySlug } from "@/data/projects";
 import { PROFILE } from "@/data/profile";
+import { CASE_STUDIES, getCaseStudyBySlug } from "@/data/projects";
 
 export function generateStaticParams() {
   return CASE_STUDIES.map((c) => ({ slug: c.slug }));
@@ -20,7 +21,7 @@ export async function generateMetadata({
   if (!cs) return {};
 
   return {
-    title: `${cs.title} · Case Study`,
+    title: `${cs.title} · Caso de estudio`,
     description: cs.summary,
     alternates: { canonical: `/work/${cs.slug}` },
   };
@@ -41,14 +42,22 @@ export default async function CaseStudyPage({
   return (
     <main id="main-content" className="pb-20">
       {/* Case Study Editorial Header */}
-      <section className="border-b-[1.5px] border-[var(--line)] bg-swiss-dots py-12 sm:py-18">
+      <section className="border-b-[1.5px] border-[var(--line)] bg-swiss-dots py-12 sm:py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/#work"
-            className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent)] hover:underline"
+          <nav
+            aria-label="Ruta de navegación"
+            className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]"
           >
-            ← Volver a todos los proyectos
-          </Link>
+            <Link href="/" className="hover:text-[var(--accent)]">
+              Inicio
+            </Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/#work" className="hover:text-[var(--accent)]">
+              Proyectos
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-[var(--accent)]">{cs.title}</span>
+          </nav>
 
           <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-xs font-bold uppercase">
             <span className="border-[1.5px] border-[var(--line)] bg-[var(--ink)] px-3 py-1 text-[var(--paper)]">
@@ -62,7 +71,7 @@ export default async function CaseStudyPage({
             </span>
           </div>
 
-          <h1 className="mt-5 font-display text-4xl font-extrabold tracking-[-0.04em] text-[var(--ink)] sm:text-6xl">
+          <h1 className="mt-5 text-balance font-display text-4xl font-extrabold tracking-[-0.04em] text-[var(--ink)] sm:text-6xl">
             {cs.title}
           </h1>
           <p className="mt-4 max-w-3xl text-lg font-medium leading-relaxed text-[var(--ink-muted)] sm:text-xl">
@@ -70,35 +79,50 @@ export default async function CaseStudyPage({
           </p>
 
           {/* Metadata Dossier Bar */}
-          <dl className="brutal-box mt-8 grid divide-y-[1.5px] divide-[var(--line)] sm:grid-cols-3 sm:divide-x-[1.5px] sm:divide-y-0">
-            <div className="p-4">
-              <dt className="font-mono text-[11px] font-bold uppercase text-[var(--ink-muted)]">
-                Cliente / Contexto
-              </dt>
-              <dd className="mt-1 font-display text-base font-bold text-[var(--ink)]">
-                {cs.client}
-              </dd>
+          <div className="brutal-box mt-8 overflow-hidden">
+            <dl className="grid divide-y-[1.5px] divide-[var(--line)] sm:grid-cols-3 sm:divide-x-[1.5px] sm:divide-y-0">
+              <div className="p-4">
+                <dt className="font-mono text-[11px] font-bold uppercase text-[var(--ink-muted)]">
+                  Cliente / Contexto
+                </dt>
+                <dd className="mt-1 font-display text-base font-bold text-[var(--ink)]">
+                  {cs.client}
+                </dd>
+              </div>
+              <div className="p-4">
+                <dt className="font-mono text-[11px] font-bold uppercase text-[var(--ink-muted)]">
+                  Rol
+                </dt>
+                <dd className="mt-1 font-display text-base font-bold text-[var(--ink)]">
+                  {cs.role}
+                </dd>
+              </div>
+              <div className="p-4">
+                <dt className="font-mono text-[11px] font-bold uppercase text-[var(--ink-muted)]">
+                  Periodo
+                </dt>
+                <dd className="mt-1 font-mono text-base font-bold tabular-nums text-[var(--accent)]">
+                  {cs.year}
+                </dd>
+              </div>
+            </dl>
+            <div className="flex flex-wrap items-center gap-2 border-t-[1.5px] border-[var(--line)] bg-[var(--paper)] px-4 py-3">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--ink-muted)]">
+                STACK:
+              </span>
+              {cs.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--ink)]"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
-            <div className="p-4">
-              <dt className="font-mono text-[11px] font-bold uppercase text-[var(--ink-muted)]">
-                Rol
-              </dt>
-              <dd className="mt-1 font-display text-base font-bold text-[var(--ink)]">
-                {cs.role}
-              </dd>
-            </div>
-            <div className="p-4">
-              <dt className="font-mono text-[11px] font-bold uppercase text-[var(--ink-muted)]">
-                Año
-              </dt>
-              <dd className="mt-1 font-mono text-base font-bold text-[var(--accent)]">
-                {cs.year}
-              </dd>
-            </div>
-          </dl>
+          </div>
 
-          {cs.liveUrl && (
-            <div className="mt-6">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {cs.liveUrl && (
               <BrutalButton
                 href={cs.liveUrl}
                 target="_blank"
@@ -108,14 +132,17 @@ export default async function CaseStudyPage({
               >
                 Visitar producto en vivo ↗
               </BrutalButton>
-            </div>
-          )}
+            )}
+            <BrutalButton href="/#work" variant="paper" size="md">
+              ← Todos los proyectos
+            </BrutalButton>
+          </div>
         </div>
       </section>
 
       {/* Case Study Deep Dive */}
       <div className="mx-auto max-w-5xl space-y-14 px-4 pt-14 sm:px-6 lg:px-8">
-        {cs.screenshots && cs.screenshots.length > 0 && (
+        {cs.screenshots && cs.screenshots.length > 0 ? (
           <section aria-labelledby="shots-heading">
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
               01 / Pantallas reales en producción
@@ -130,7 +157,22 @@ export default async function CaseStudyPage({
               <CaseStudyGallery shots={cs.screenshots} />
             </div>
           </section>
-        )}
+        ) : cs.blueprintVariant ? (
+          <section aria-labelledby="blueprint-heading">
+            <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+              01 / Esquema del sistema en producción
+            </p>
+            <h2
+              id="blueprint-heading"
+              className="mt-2 font-display text-2xl font-extrabold text-[var(--ink)] sm:text-3xl"
+            >
+              Arquitectura operativa
+            </h2>
+            <div className="brutal-box mt-6 aspect-[16/8] overflow-hidden">
+              <ProjectBlueprintCover variant={cs.blueprintVariant} />
+            </div>
+          </section>
+        ) : null}
 
         {/* Problem */}
         <section aria-labelledby="problem-heading" className="brutal-box p-6 sm:p-8">
@@ -148,16 +190,16 @@ export default async function CaseStudyPage({
           </p>
         </section>
 
-        {/* UX Decisions & Architecture Split */}
+        {/* Product Decisions & Architecture Split */}
         <div className="grid gap-6 md:grid-cols-2">
           <section className="brutal-box p-6 sm:p-8">
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-              Decisiones UX & Producto
+              Decisiones de Producto &amp; UX
             </p>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--ink)]">
-              {cs.uxDecisions.map((d) => (
+              {cs.productDecisions.map((d) => (
                 <li key={d} className="flex items-start gap-2.5">
-                  <span className="mt-1 font-mono font-bold text-[var(--accent)]">→</span>
+                  <span className="mt-0.5 font-mono font-bold text-[var(--accent)]">→</span>
                   <span>{d}</span>
                 </li>
               ))}
@@ -166,12 +208,12 @@ export default async function CaseStudyPage({
 
           <section className="brutal-box p-6 sm:p-8">
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--blueprint)]">
-              Arquitectura & Ejecución
+              Arquitectura &amp; Ejecución
             </p>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--ink)]">
               {cs.architectureNotes.map((note) => (
                 <li key={note} className="flex items-start gap-2.5">
-                  <span className="mt-1 font-mono font-bold text-[var(--blueprint)]">◆</span>
+                  <span className="mt-0.5 font-mono font-bold text-[var(--blueprint)]">◆</span>
                   <span>{note}</span>
                 </li>
               ))}
@@ -180,7 +222,7 @@ export default async function CaseStudyPage({
         </div>
 
         {/* Outcomes */}
-        <section className="border-[1.5px] border-[var(--line)] bg-[var(--ink)] p-6 text-[var(--paper)] sm:p-8">
+        <section className="border-[1.5px] border-[var(--line)] bg-[var(--ink)] p-6 text-[var(--paper)] shadow-[var(--brutal-shadow)] sm:p-8">
           <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent-bright)]">
             Impacto medible
           </p>
@@ -200,11 +242,11 @@ export default async function CaseStudyPage({
         <div className="flex flex-col justify-between gap-4 border-t-[1.5px] border-[var(--line)] pt-8 sm:flex-row sm:items-center">
           <div>
             <p className="font-mono text-xs uppercase text-[var(--ink-muted)]">
-              Siguiente Case Study
+              Siguiente caso de estudio
             </p>
             <Link
               href={`/work/${nextCase.slug}`}
-              className="mt-1 inline-block font-display text-2xl font-extrabold text-[var(--ink)] hover:text-[var(--accent)]"
+              className="mt-1 inline-block font-display text-2xl font-extrabold text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
             >
               {nextCase.code} · {nextCase.title} →
             </Link>

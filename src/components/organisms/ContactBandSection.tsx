@@ -11,8 +11,9 @@ export function ContactBandSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="brutal-box overflow-hidden">
-          <div className="border-b-[1.5px] border-[var(--line)] bg-[var(--ink)] px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-[var(--paper)] sm:px-8">
-            05 / LA SIGUIENTE CONVERSACIÓN
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-[var(--line)] bg-[var(--ink)] px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-[var(--paper)] sm:px-8">
+            <span>05 / LA SIGUIENTE CONVERSACIÓN</span>
+            <span className="text-[var(--accent-bright)]">RESPUESTA DIRECTA · COLOMBIA (UTC-5)</span>
           </div>
 
           <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
@@ -24,7 +25,7 @@ export function ContactBandSection() {
                 Todo empieza con un hola.
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
-                ¿Una idea, un producto complejo, un sistema de diseño o un reto que involucra software y operación real? Me gustaría escucharte.
+                ¿Necesitas un producto full-stack de punta a punta, integrar agentes de IA / servidores MCP o conectar software con operación real? Conversemos.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -42,7 +43,7 @@ export function ContactBandSection() {
                   <dd>
                     <a
                       href={`mailto:${PROFILE.email}`}
-                      className="font-bold text-[var(--ink)] hover:text-[var(--accent)]"
+                      className="font-bold text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
                     >
                       {PROFILE.email}
                     </a>
@@ -53,7 +54,7 @@ export function ContactBandSection() {
                   <dd>
                     <a
                       href={PROFILE.phoneHref}
-                      className="font-bold text-[var(--ink)] hover:text-[var(--accent)]"
+                      className="font-bold tabular-nums text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
                     >
                       {PROFILE.phone}
                     </a>
@@ -61,7 +62,7 @@ export function ContactBandSection() {
                 </div>
                 <div className="flex items-center justify-between gap-2 py-3">
                   <dt className="text-[var(--ink-muted)]">PERFILES</dt>
-                  <dd className="flex gap-3 font-bold">
+                  <dd className="flex flex-wrap justify-end gap-3 font-bold">
                     <a
                       href={PROFILE.socials.linkedin}
                       target="_blank"
@@ -90,13 +91,23 @@ export function ContactBandSection() {
                 </div>
                 <div className="flex items-center justify-between gap-2 pt-3">
                   <dt className="text-[var(--ink-muted)]">CURRÍCULUM</dt>
-                  <dd>
+                  <dd className="flex items-center gap-3 font-bold">
                     <a
-                      href={PROFILE.cvUrl}
+                      href={PROFILE.cvUrls.es}
                       download
-                      className="font-bold text-[var(--ink)] underline underline-offset-2 hover:text-[var(--accent)]"
+                      className="text-[var(--ink)] underline underline-offset-2 transition-colors hover:text-[var(--accent)]"
                     >
-                      Descargar CV (PDF) ↓
+                      PDF ES ↓
+                    </a>
+                    <span className="text-[var(--line-soft)]" aria-hidden="true">
+                      /
+                    </span>
+                    <a
+                      href={PROFILE.cvUrls.en}
+                      download
+                      className="text-[var(--blueprint)] underline underline-offset-2 transition-colors hover:text-[var(--accent)]"
+                    >
+                      PDF EN ↓
                     </a>
                   </dd>
                 </div>

@@ -62,7 +62,7 @@ export function ThemeToggle() {
           isDark ? "bg-[var(--accent-bright)]" : "bg-[var(--ink)]"
         }`}
       />
-      <span>{isDark ? "LIGHT" : "DARK"}</span>
+      <span>{isDark ? "CLARO" : "OSCURO"}</span>
     </button>
   );
 }

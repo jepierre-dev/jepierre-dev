@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface CopyEmailButtonProps {
   email: string;
@@ -8,12 +8,20 @@ interface CopyEmailButtonProps {
 
 export function CopyEmailButton({ email }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setCopied(false), 2200);
     } catch {
       window.location.href = `mailto:${email}`;
     }
@@ -23,13 +31,16 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className="brutal-interactive inline-flex items-center gap-2 bg-[var(--surface)] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[var(--ink)] cursor-pointer"
+      aria-live="polite"
+      className="brutal-interactive inline-flex items-center gap-2 bg-[var(--surface)] px-5 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[var(--ink)] sm:text-sm cursor-pointer select-none"
     >
       <span
         aria-hidden="true"
-        className={`h-2 w-2 ${copied ? "bg-emerald-500" : "bg-[var(--accent-bright)]"}`}
+        className={`h-2 w-2 transition-colors ${
+          copied ? "bg-emerald-500" : "bg-[var(--accent-bright)]"
+        }`}
       />
-      {copied ? "¡COPIADO AL PORTAPAPELES!" : "COPIAR CORREO"}
+      <span>{copied ? "¡CORREO COPIADO!" : "COPIAR CORREO"}</span>
     </button>
   );
 }

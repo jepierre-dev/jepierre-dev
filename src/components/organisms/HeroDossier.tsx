@@ -1,4 +1,5 @@
 import { BrutalButton } from "@/components/atoms/BrutalButton";
+import { CvDownloadMenu } from "@/components/atoms/CvDownloadMenu";
 import { PROFILE } from "@/data/profile";
 
 export function HeroDossier() {
@@ -7,13 +8,16 @@ export function HeroDossier() {
       aria-labelledby="hero-title"
       className="border-b-[1.5px] border-[var(--line)] bg-swiss-dots"
     >
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-18 lg:px-8 lg:py-22">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          {/* Left 8 cols: Massive Swiss Display Statement */}
-          <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-wider">
+          {/* Left 7 cols: Massive Swiss Display Statement */}
+          <div className="lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider sm:text-xs">
               <span className="inline-flex items-center gap-2 border-[1.5px] border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-[var(--ink)]">
-                <span className="h-2 w-2 bg-emerald-500" aria-hidden="true" />
+                <span
+                  className="animate-status-pulse h-2 w-2 bg-emerald-500"
+                  aria-hidden="true"
+                />
                 {PROFILE.availability}
               </span>
               <span className="border-[1.5px] border-[var(--line)] bg-[var(--surface-alt)] px-3 py-1 text-[var(--ink-muted)]">
@@ -21,15 +25,20 @@ export function HeroDossier() {
               </span>
             </div>
 
-            <p className="mt-7 font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-              00 / {PROFILE.role}
-            </p>
+            <div className="mt-7 inline-flex items-center gap-2 border-l-[3px] border-[var(--accent)] pl-3 font-mono text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] sm:text-sm">
+              <span>00 /</span>
+              <span>{PROFILE.role}</span>
+            </div>
 
             <h1
               id="hero-title"
-              className="mt-3 font-display text-5xl font-extrabold leading-[0.96] tracking-[-0.045em] text-[var(--ink)] sm:text-6xl lg:text-[5.25rem]"
+              className="mt-4 text-balance font-display text-5xl font-extrabold leading-[0.95] tracking-[-0.045em] text-[var(--ink)] sm:text-6xl lg:text-[5rem]"
             >
-              {PROFILE.headline}
+              {PROFILE.headlineLead}{" "}
+              <span className="inline-block border-[2px] border-[var(--line)] bg-[var(--accent)] px-2.5 py-0.5 text-white shadow-[4px_4px_0_var(--line)]">
+                {PROFILE.headlineAccent}
+              </span>{" "}
+              {PROFILE.headlineTail}
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
@@ -38,40 +47,33 @@ export function HeroDossier() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <BrutalButton href="#work" variant="accent" size="lg">
-                Ver Case Studies ↓
+                Ver Proyectos ↓
               </BrutalButton>
               <BrutalButton href="#contacto" variant="paper" size="lg">
                 Hablemos →
               </BrutalButton>
-              <BrutalButton
-                href={PROFILE.cvUrl}
-                download
-                variant="ink"
-                size="lg"
-              >
-                CV PDF ↓
-              </BrutalButton>
+              <CvDownloadMenu variant="hero" />
             </div>
           </div>
 
-          {/* Right 4 cols: Swiss Brutalist Dossier Card */}
+          {/* Right 5 cols: Swiss Brutalist Technical Dossier Card */}
           <aside
             aria-label="Ficha técnica de Jean Ortiz"
-            className="brutal-box lg:col-span-4"
+            className="brutal-box overflow-hidden lg:col-span-5"
           >
             <div className="flex items-center justify-between border-b-[1.5px] border-[var(--line)] bg-[var(--ink)] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[var(--paper)]">
-              <span>DOSSIER · 2026</span>
-              <span className="text-[var(--accent-bright)]">UX + CODE</span>
+              <span>FICHA · 2026</span>
+              <span className="text-[var(--accent-bright)]">{PROFILE.roleShort}</span>
             </div>
 
             <div className="p-5">
-              <dl className="grid grid-cols-2 gap-4">
+              <dl className="grid grid-cols-2 gap-3">
                 {PROFILE.dossierMetrics.map((m) => (
                   <div
                     key={m.label}
-                    className="border-[1.5px] border-[var(--line)] bg-[var(--paper)] p-3"
+                    className="border-[1.5px] border-[var(--line)] bg-[var(--paper)] p-3 transition-colors hover:border-[var(--accent)]"
                   >
-                    <dd className="font-mono text-lg font-extrabold tracking-tight text-[var(--accent)]">
+                    <dd className="font-mono text-lg font-extrabold tracking-tight tabular-nums text-[var(--accent)] sm:text-xl">
                       {m.value}
                     </dd>
                     <dt className="mt-1 text-[11px] font-semibold leading-snug text-[var(--ink)]">
@@ -81,7 +83,24 @@ export function HeroDossier() {
                 ))}
               </dl>
 
-              <div className="mt-4 border-t-[1.5px] border-[var(--line)] pt-4 font-mono text-xs text-[var(--ink-muted)]">
+              {/* Compact terminal capability readout */}
+              <div className="mt-4 border-[1.5px] border-[var(--line)] bg-[var(--ink)] px-3.5 py-3 font-mono text-[11px] leading-relaxed text-[var(--paper)]">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--accent-bright)]">
+                  CAPACIDADES CLAVE
+                </p>
+                <ul className="mt-1.5 space-y-1">
+                  {PROFILE.dossierCapabilities.map((line) => (
+                    <li key={line} className="flex items-center gap-2 truncate">
+                      <span className="text-[var(--accent-bright)]" aria-hidden="true">
+                        &gt;
+                      </span>
+                      <span className="truncate">{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t-[1.5px] border-[var(--line)] pt-3.5 font-mono text-xs text-[var(--ink-muted)]">
                 <p className="font-bold text-[var(--ink)]">
                   Cofundador ·{" "}
                   <a
@@ -93,7 +112,7 @@ export function HeroDossier() {
                     ChronoSoft ↗
                   </a>
                 </p>
-                <p className="mt-1">Ing. en Sistemas (ITM) · Azure AZ-900</p>
+                <p className="text-[11px]">ITM · Azure AZ-900</p>
               </div>
             </div>
           </aside>
